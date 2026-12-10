@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210755-0C00-IndependentConvolutionManhattanDistanceMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $p,q$ be probability vectors on $\\{0,\\ldots,n-1\\}$. For each integer $0\\le k\\le 2n-2$, define the law of the sum of two independent variables with these laws by\n$$\nr_k=(p*q)_k=\\sum_{\\substack{0\\le i,j<n\\\\ i+j=k}}p_iq_j.\n$$\nLet $u$ be uniform on $\\{0,\\ldots,2n-2\\}$. Prove the exact minimum\n$$\n\\min_{p,q\\in\\Delta_{n-1}}\\|p*q-u\\|_1\n=\n\\min_{p,q\\in\\Delta_{n-1}}\\sum_{k=0}^{2n-2}\n  \\left|r_k-\\frac{1}{2n-1}\\right|\n=\n\\frac{1}{2n-1}.\n$$\nThe asserted value is a lower bound for every admissible pair and is attained by at least one pair.",
+          "title": "Exact Manhattan distance from uniformity for independent finite convolutions",
+          "value": "The sharp value measures how closely the sum of two independent finite laws of the same width can approximate the uniform law in Manhattan distance. It applies to every pair of real probability vectors, including boundary points, and records both the lower bound and attainment."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，设 $p,q$ 为 $\\{0,\\ldots,n-1\\}$ 上的概率向量。对每个整数 $0\\le k\\le 2n-2$，两个分别服从上述分布且相互独立的随机变量之和的分布为\n$$\nr_k=(p*q)_k=\\sum_{\\substack{0\\le i,j<n\\\\ i+j=k}}p_iq_j.\n$$\n设 $u$ 为 $\\{0,\\ldots,2n-2\\}$ 上的均匀分布。证明下列最小值公式\n$$\n\\min_{p,q\\in\\Delta_{n-1}}\\|p*q-u\\|_1\n=\n\\min_{p,q\\in\\Delta_{n-1}}\\sum_{k=0}^{2n-2}\n  \\left|r_k-\\frac{1}{2n-1}\\right|\n=\n\\frac{1}{2n-1}.\n$$\n这个值是所有合法向量对的下界，且存在一对合法向量取到该值。",
+          "title": "独立有限卷积与均匀分布的最小曼哈顿距离",
+          "value": "该最优值精确衡量两个同宽的独立有限分布之和在曼哈顿距离下可以多接近均匀分布。命题涵盖所有实概率向量对，包括单纯形边界上的向量，同时给出下界与可达性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nilava Metya",
+          "Satyaki Mukherjee"
+        ],
+        "locator": "Section 4.3, page 15, Conjecture 4.7 and equations (21)–(22)",
+        "path": "README.md",
+        "prior_credit": "Metya and Mukherjee prove attainment at the proposed value in equation (22). The pinned Trureturing result proves the matching universal lower bound and formalizes attainment using parameter one in that family.",
+        "revision": "e728185429f62e2b5a228c8833ce7e963d9ba4a0",
+        "sha256": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd"
+      },
+      "state": "preparing",
+      "target_digest": "f80a73a56ebe497879bc7484b6d045d50d6dd67b8fe331373c8f994203bd474e"
+    }
+  }
 }
