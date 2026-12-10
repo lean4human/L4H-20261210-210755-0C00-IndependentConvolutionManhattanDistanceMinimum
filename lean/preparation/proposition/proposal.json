@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, let $p,q$ be probability vectors on $\\{0,\\ldots,n-1\\}$.",
+      "id": "width-and-input-indices",
+      "lean_fragment": "∀ (n : ℕ), 3 ≤ n →\n    let fullL1 (p q : Fin n → ℝ) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Delta_{n-1}=\\{p\\in\\mathbb{R}_{\\ge 0}^{n}:\\sum_{i=0}^{n-1}p_i=1\\}$ is the closed real probability simplex. The two factors range independently over this simplex and may have zero entries.",
+      "id": "closed-real-simplex",
+      "lean_fragment": "∃ p q : Fin n → ℝ,\n      p ∈ stdSimplex ℝ (Fin n) ∧ q ∈ stdSimplex ℝ (Fin n) ∧ fullL1 p q = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $0\\le k\\le 2n-2$, define the law of the sum of two independent variables with these laws by\n$$\nr_k=(p*q)_k=\\sum_{\\substack{0\\le i,j<n\\\\ i+j=k}}p_iq_j.\n$$",
+      "id": "ordinary-convolution",
+      "lean_fragment": "∑ i : Fin n, ∑ j : Fin n, if i.val + j.val = k then p i * q j else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $u$ be uniform on $\\{0,\\ldots,2n-2\\}$. Prove the exact minimum\n$$\n\\min_{p,q\\in\\Delta_{n-1}}\\|p*q-u\\|_1\n=\n\\min_{p,q\\in\\Delta_{n-1}}\\sum_{k=0}^{2n-2}\n  \\left|r_k-\\frac{1}{2n-1}\\right|\n=\n\\frac{1}{2n-1}.\n$$",
+      "id": "uniform-full-manhattan-objective",
+      "lean_fragment": "let fullL1 (p q : Fin n → ℝ) : ℝ :=\n      ∑ k ∈ Finset.range (2 * n - 1),\n        |(∑ i : Fin n, ∑ j : Fin n, if i.val + j.val = k then p i * q j else 0) -\n          1 / (2 * n - 1 : ℕ)|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The asserted value is a lower bound for every admissible pair and is attained by at least one pair.",
+      "id": "sharp-lower-bound-and-attainment",
+      "lean_fragment": "IsLeast {v : ℝ | ∃ p q : Fin n → ℝ,\n      p ∈ stdSimplex ℝ (Fin n) ∧ q ∈ stdSimplex ℝ (Fin n) ∧ fullL1 p q = v}\n      (1 / (2 * n - 1 : ℕ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e728185429f62e2b5a228c8833ce7e963d9ba4a0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records the exact minimum for every width at least three over the closed real probability simplices, with both a lower bound and a witness.",
+      "credit": "Nilava Metya and Satyaki Mukherjee posed Conjecture 4.7 and exhibited the attaining family in equation (22). The pinned Trureturing result proves the universal lower bound and formalizes attainment.",
+      "motivation": "Quantify the closest a sum of two independent laws of common finite width can come to a uniform law in Manhattan distance.",
+      "statement": "For every integer $n\\ge 3$, let $p,q$ be probability vectors on $\\{0,\\ldots,n-1\\}$. For each integer $0\\le k\\le 2n-2$, define the law of the sum of two independent variables with these laws by\n$$\nr_k=(p*q)_k=\\sum_{\\substack{0\\le i,j<n\\\\ i+j=k}}p_iq_j.\n$$\nLet $u$ be uniform on $\\{0,\\ldots,2n-2\\}$. Prove the exact minimum\n$$\n\\min_{p,q\\in\\Delta_{n-1}}\\|p*q-u\\|_1\n=\n\\min_{p,q\\in\\Delta_{n-1}}\\sum_{k=0}^{2n-2}\n  \\left|r_k-\\frac{1}{2n-1}\\right|\n=\n\\frac{1}{2n-1}.\n$$\nThe asserted value is a lower bound for every admissible pair and is attained by at least one pair.",
+      "title": "Exact Manhattan distance from uniformity for independent finite convolutions"
+    },
+    "zh": {
+      "contribution": "冻结命题给出每个至少为三的宽度在实闭概率单纯形上的精确最小值，同时包含普遍下界和取到该值的向量对。",
+      "credit": "Nilava Metya 和 Satyaki Mukherjee 提出猜想 4.7，并在式 (22) 给出可达族。Trureturing 的固定声明证明普遍下界并形式化可达性。",
+      "motivation": "衡量两个同宽的独立有限概率分布之和与均匀分布之间可达到的最小曼哈顿距离。",
+      "statement": "对每个整数 $n\\ge 3$，设 $p,q$ 为 $\\{0,\\ldots,n-1\\}$ 上的概率向量。对每个整数 $0\\le k\\le 2n-2$，两个分别服从上述分布且相互独立的随机变量之和的分布为\n$$\nr_k=(p*q)_k=\\sum_{\\substack{0\\le i,j<n\\\\ i+j=k}}p_iq_j.\n$$\n设 $u$ 为 $\\{0,\\ldots,2n-2\\}$ 上的均匀分布。证明下列最小值公式\n$$\n\\min_{p,q\\in\\Delta_{n-1}}\\|p*q-u\\|_1\n=\n\\min_{p,q\\in\\Delta_{n-1}}\\sum_{k=0}^{2n-2}\n  \\left|r_k-\\frac{1}{2n-1}\\right|\n=\n\\frac{1}{2n-1}.\n$$\n这个值是所有合法向量对的下界，且存在一对合法向量取到该值。",
+      "title": "独立有限卷积与均匀分布的最小曼哈顿距离"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210755-0C00-IndependentConvolutionManhattanDistanceMinimum",
+  "review_scope": {
+    "boundary_cases": "The width cutoff includes three, the simplex permits zero coordinates, and the two endpoint coefficients are both included in the full distance.",
+    "correspondence": {
+      "conclusion": "The reciprocal of the output width is an attainable distance and a lower bound on every admissible convolution distance.",
+      "correspondence": "Fin n and stdSimplex encode the input domain. The conditional product sum and Finset.range encode the objective. IsLeast encodes both attaining that distance and its lower-bound direction.",
+      "definitions": "Use the independent ordinary convolution of two finite probability vectors and the full sum of absolute deviations from the uniform mass on the output interval.",
+      "hypotheses": "For each integer width at least three, each factor is a real nonnegative vector on the same n input indices with total mass one.",
+      "reviewer": "site-review-J1eKc3sl6cuD7veqSJ_51gOR1Sn8VRGgT69b_qtGKlE",
+      "scope": "The target is the full equal-width Manhattan optimization value in Conjecture 4.7. The scope concerns the value and its attainment, with every admissible width included.",
+      "source_statement": "Metya and Mukherjee, Approximate Uniformity in Finite Convolution Models, arXiv:2609.38243v1, Section 4.3, page 15, Conjecture 4.7 and equations (21) and (22)."
+    },
+    "dependencies": "The frozen proposition uses the Mathlib standard simplex, finite sums and real order. Its supporting source is the original paper, and the separate pinned upstream theorem supplies the formal solution.",
+    "domains": "The width and index calculations use natural numbers, and each factor and each distance have real values.",
+    "nonvacuity": "Each admissible width has legal inputs. The family in equation (22) exhibits inputs whose distance is the claimed value.",
+    "preparer": "site-publication-e728185429f62e2b5a228c8833ce7e963d9ba4a0",
+    "reviewer": "site-review-J1eKc3sl6cuD7veqSJ_51gOR1Sn8VRGgT69b_qtGKlE",
+    "source_sha256": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd",
+    "target_digest": "f80a73a56ebe497879bc7484b6d045d50d6dd67b8fe331373c8f994203bd474e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nilava Metya",
+      "Satyaki Mukherjee"
+    ],
+    "locator": "Section 4.3, page 15, Conjecture 4.7 and equations (21)–(22)",
+    "path": "README.md",
+    "prior_credit": "Metya and Mukherjee prove attainment at the proposed value in equation (22). The pinned Trureturing result proves the matching universal lower bound and formalizes attainment using parameter one in that family.",
+    "revision": "e728185429f62e2b5a228c8833ce7e963d9ba4a0",
+    "sha256": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd"
+  },
+  "source_digest": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd",
+  "sources": {
+    "README.md": {
+      "sha256": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.StdSimplex\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n →\n    let fullL1 (p q : Fin n → ℝ) : ℝ :=\n      ∑ k ∈ Finset.range (2 * n - 1),\n        |(∑ i : Fin n, ∑ j : Fin n, if i.val + j.val = k then p i * q j else 0) -\n          1 / (2 * n - 1 : ℕ)|\n    IsLeast {v : ℝ | ∃ p q : Fin n → ℝ,\n      p ∈ stdSimplex ℝ (Fin n) ∧ q ∈ stdSimplex ℝ (Fin n) ∧ fullL1 p q = v}\n      (1 / (2 * n - 1 : ℕ))\n",
+    "state": "preparing",
+    "target_digest": "f80a73a56ebe497879bc7484b6d045d50d6dd67b8fe331373c8f994203bd474e"
+  },
+  "target_id": "proposition"
+}
