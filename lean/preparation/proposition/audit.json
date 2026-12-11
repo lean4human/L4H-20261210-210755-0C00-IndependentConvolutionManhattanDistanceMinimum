@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cutoff admits n equal to three. Widths zero through two are outside the stated conjecture.",
+      "clause": "width-and-input-indices",
+      "conclusion": "For each width in this range, the value set in the conclusion is built from pairs of this common width.",
+      "definitions": "Fin n indexes the n entries by the underlying natural values zero through n minus one.",
+      "dependencies": "The index type Fin n and its underlying natural value connect the paper interval to the Lean sum indices.",
+      "hypotheses": "The source restricts the two vectors to a common width and assumes the integer width is at least three.",
+      "nonvacuity": "At each admissible width Fin n contains the index zero, and the unit mass there gives a legal input vector.",
+      "quantifiers": "The outer quantifier ranges over every natural n. The result is required for each n satisfying the displayed cutoff.",
+      "scope_and_credit": "The cutoff comes from Metya and Mukherjee, Conjecture 4.7. Their paper introduces the common-width model in Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coordinates are allowed in each law, including the zero interior coordinates in the paper’s attaining family.",
+      "clause": "closed-real-simplex",
+      "conclusion": "Every legal pair contributes its distance to the value set, and every value in that set arises from such a pair.",
+      "definitions": "The real standard simplex imposes coordinatewise nonnegativity and total mass one for each factor.",
+      "dependencies": "Mathlib supplies stdSimplex, whose two conditions give the concrete coordinate constraints stated in the manuscript.",
+      "hypotheses": "The source uses two probability laws chosen independently from the same closed simplex, with the product of their masses defining the sum law.",
+      "nonvacuity": "Equation (22) supplies two legal simplex members for every admissible width, and unit masses also give legal pairs.",
+      "quantifiers": "The value set ranges over arbitrary choices of p and q at the same width. Its membership predicate existentially quantifies both vectors.",
+      "scope_and_credit": "The closed simplex definition appears in Section 1 of Metya and Mukherjee and is reused for the diagonal model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first output index uses only the two zero indices. The last uses only the pair of last input indices.",
+      "clause": "ordinary-convolution",
+      "conclusion": "The resulting coefficient at k is the probability of the sum taking the value k in the independent product model.",
+      "definitions": "The conditional summand gives the product of masses at matching ordinary sums of the underlying natural indices.",
+      "dependencies": "The conditional double sum uses underlying natural values of Fin indices, which implement ordinary addition in the displayed support.",
+      "hypotheses": "Both finite arrays represent legal probability laws. Independence gives the product of their masses in the convolution formula.",
+      "nonvacuity": "Legal unit masses at zero yield an output coefficient one at zero and zero on the other output indices.",
+      "quantifiers": "For each output index k, both input indices range over the entire finite input interval and the equality selects the contributing pairs.",
+      "scope_and_credit": "The convolution is the independent sum of the two finite laws introduced in Section 1 of Metya and Mukherjee.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes both endpoints and every coefficient that vanishes. For n equal to three it includes five output coordinates.",
+      "clause": "uniform-full-manhattan-objective",
+      "conclusion": "The displayed objective is the complete Manhattan distance in equation (21), with all output positions weighted equally.",
+      "definitions": "The uniform coordinate is the reciprocal of the output cardinality. The objective sums the absolute deviations with coefficient one.",
+      "dependencies": "Finset.range supplies all natural indices below the given width, and the denominator is used in a real absolute-deviation expression.",
+      "hypotheses": "At n at least three the index range has exactly two times n minus one entries, so the reciprocal is defined over positive width.",
+      "nonvacuity": "At any admitted width the sum is finite and the uniform reference is a probability vector on a nonempty finite interval.",
+      "quantifiers": "The distance is evaluated for each legal input pair and sums the error over every output coordinate at that width.",
+      "scope_and_credit": "Equation (21) selects the Manhattan discrepancy on the diagonal convolution model studied in Section 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s attaining family uses boundary simplex points, and IsLeast covers them and all other admissible inputs at n equal to three and above.",
+      "clause": "sharp-lower-bound-and-attainment",
+      "conclusion": "The reciprocal of the output width occurs as a distance and is less than or equal to every distance in the value set.",
+      "definitions": "The value set consists of real fullL1 values of closed-simplex pairs. IsLeast requires membership and a lower bound.",
+      "dependencies": "Set membership of the named value supplies the witness for attainment. The order condition on real members supplies the universal bound.",
+      "hypotheses": "The least-element assertion uses the cutoff on the common width and the stated closed-simplex membership for each of the factors.",
+      "nonvacuity": "Equation (22) provides a legal attaining pair for each admitted n and explicitly gives its distance as the reciprocal of the output width.",
+      "quantifiers": "For each n at least three, membership in IsLeast requires an attaining pair, and its lower-bound part covers every admissible pair at that same n.",
+      "scope_and_credit": "Metya and Mukherjee present the attaining family in equation (22) and conjecture optimality in 4.7. The pinned Trureturing theorem provides the full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "722866440880e8284653c060de6172cf46b8fb3579666375459fc0f5236ed42a",
+  "repository": "lean4human/L4H-20261210-210755-0C00-IndependentConvolutionManhattanDistanceMinimum",
+  "reviewer_operation": "site-review-J1eKc3sl6cuD7veqSJ_51gOR1Sn8VRGgT69b_qtGKlE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 specifies finite probability vectors, independent sums and the closed convolution model. Section 4.3 specializes to equal widths, gives the full Manhattan objective in equation (21), supplies attainment in equation (22), and asserts its exact optimum for every n at least three in Conjecture 4.7. The frozen manuscript and Lean preserve all these components. Membership in IsLeast supplies an attaining pair and the order condition provides the universal lower bound.",
+  "source_digest": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd",
+  "target_id": "proposition"
+}

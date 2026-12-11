@@ -24,6 +24,30 @@
           "value": "该最优值精确衡量两个同宽的独立有限分布之和在曼哈顿距离下可以多接近均匀分布。命题涵盖所有实概率向量对，包括单纯形边界上的向量，同时给出下界与可达性。"
         }
       },
+      "review": {
+        "boundary_cases": "The width cutoff includes three, the simplex permits zero coordinates, and the two endpoint coefficients are both included in the full distance.",
+        "correspondence": {
+          "conclusion": "The reciprocal of the output width is an attainable distance and a lower bound on every admissible convolution distance.",
+          "correspondence": "Fin n and stdSimplex encode the input domain. The conditional product sum and Finset.range encode the objective. IsLeast encodes both attaining that distance and its lower-bound direction.",
+          "definitions": "Use the independent ordinary convolution of two finite probability vectors and the full sum of absolute deviations from the uniform mass on the output interval.",
+          "hypotheses": "For each integer width at least three, each factor is a real nonnegative vector on the same n input indices with total mass one.",
+          "reviewer": "site-review-J1eKc3sl6cuD7veqSJ_51gOR1Sn8VRGgT69b_qtGKlE",
+          "scope": "The target is the full equal-width Manhattan optimization value in Conjecture 4.7. The scope concerns the value and its attainment, with every admissible width included.",
+          "source_statement": "Metya and Mukherjee, Approximate Uniformity in Finite Convolution Models, arXiv:2609.38243v1, Section 4.3, page 15, Conjecture 4.7 and equations (21) and (22)."
+        },
+        "dependencies": "The frozen proposition uses the Mathlib standard simplex, finite sums and real order. Its supporting source is the original paper, and the separate pinned upstream theorem supplies the formal solution.",
+        "domains": "The width and index calculations use natural numbers, and each factor and each distance have real values.",
+        "evidence": {
+          "audit_sha256": "06a2b9d170f817684eaf7421feaf6fac12a9b2e2c373f808d1b7ccddc531b5b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "722866440880e8284653c060de6172cf46b8fb3579666375459fc0f5236ed42a"
+        },
+        "nonvacuity": "Each admissible width has legal inputs. The family in equation (22) exhibits inputs whose distance is the claimed value.",
+        "preparer": "site-publication-e728185429f62e2b5a228c8833ce7e963d9ba4a0",
+        "reviewer": "site-review-J1eKc3sl6cuD7veqSJ_51gOR1Sn8VRGgT69b_qtGKlE",
+        "source_sha256": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd",
+        "target_digest": "f80a73a56ebe497879bc7484b6d045d50d6dd67b8fe331373c8f994203bd474e"
+      },
       "source": {
         "authors": [
           "Nilava Metya",
@@ -35,7 +59,7 @@
         "revision": "e728185429f62e2b5a228c8833ce7e963d9ba4a0",
         "sha256": "33f629df06e64b9691b96e6b751725b58e138124913369be4912b387fd295bdd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f80a73a56ebe497879bc7484b6d045d50d6dd67b8fe331373c8f994203bd474e"
     }
   }
